@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
     libicu-dev \
     libpq-dev \
     postgresql-client \
+    dos2unix \
     && docker-php-ext-install \
       zip \
       intl \
@@ -34,8 +35,9 @@ COPY docker/php-fpm/php-fpm.conf /usr/local/etc/php-fpm.d/zzz-custom.conf
 
 # Copy entrypoint script
 COPY docker/php-fpm/docker-entrypoint.sh /usr/local/bin/
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+RUN dos2unix /usr/local/bin/docker-entrypoint.sh && \
+    chmod +x /usr/local/bin/docker-entrypoint.sh
 
 EXPOSE 8000
 
-ENTRYPOINT ["docker-entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]

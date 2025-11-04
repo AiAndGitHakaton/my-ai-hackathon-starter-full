@@ -44,9 +44,8 @@ services:
   cloudpub:
     profiles: ["cloudpub"]
     container_name: cloudpubFront
-    #image: cloudpub/cloudpub:latest
+    image: cloudpub/cloudpub:latest
     # for arm64 proc
-    image: cloudpub/cloudpub:latest-arm64
     restart: unless-stopped
     env_file: .env
     environment:

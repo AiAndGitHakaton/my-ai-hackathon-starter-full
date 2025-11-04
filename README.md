@@ -42,6 +42,9 @@ starter-kit/
 # Edit .env if necessary
 cp .env.example .env
 
+#run
+cmd /c "set COMPOSE_PROFILES=frontend,php,cloudpub && docker compose --env-file .env up -d"
+
 # Development with PHP backend + worker
 make dev-php
 
